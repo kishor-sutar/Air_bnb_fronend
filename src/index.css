@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Global resets & Airbnb-flavored base styles ── */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply text-airbnb-dark antialiased;
+    font-family: 'Circular', -apple-system, BlinkMacSystemFont, 'Roboto', 'Helvetica Neue', sans-serif;
+  }
+
+  /* Custom scrollbar — subtle, Airbnb-style */
+  ::-webkit-scrollbar {
+    height: 4px;
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-airbnb-light-gray rounded-pill;
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbar but keep scroll functionality (for category bar) */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Airbnb-style underline on hover */
+  .nav-link {
+    @apply relative text-sm font-medium text-airbnb-dark hover:text-airbnb-dark;
+  }
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-px bg-airbnb-dark transition-all duration-200;
+  }
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  /* Gradient overlay for listing card images */
+  .card-image-overlay {
+    background: linear-gradient(to top, rgba(0,0,0,0.08) 0%, transparent 40%);
+  }
+}
